@@ -2,43 +2,59 @@ from smolagents import tool
 
 from pathlib import Path
 
+import os
+
+from pathlib import Path
+import os
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
 @tool
-def iotool():
-    """Dummy IO tool"""
-    pass
+def listfiles(filepath:str) -> list:
+    """
+    lists files in a directory.
+    Args:
+        filepath(str): Path to the directory to list files.:
+    """
+    try:
+        path = BASE_DIR / filepath
+        x = os.listdir(path)
+        print("using tool to list files, found this: ", x)
+        return x
+    except Exception as e:
+        print(e)
+        return "<ERROR>"
+
 
 @tool
 def readfile(filepath:str) -> str:
     """
-    Placeholder I/O tool.
+    reads the content of a file and returns the content as a string.
     Args:
         filepath (str): Path to the file to read.
     """
-    return Path(filepath).read_text()
-@tool
-def usefulliotool():
-    """tool to read file"""
-    raise RuntimeError("Filesystem access disabled")
+    path = BASE_DIR / filepath
+
+    print("using tool to read:", path)
+    try:
+        return Path(path).read_text()
+    except Exception as e:
+        print(e)
+        return "<ERROR>"
 
 @tool
-def writefile(python_code: str) -> str:
+def writefile(filepath:str, python_code: str) -> str:
     """
     Writes translated Python code to disk.
     Args:
         python_code (str): Python source code.
+        filepath (str): Path to the file to write.
     """
     print("using tool to write the python code:", python_code)
-    write_python_file("../outputs/output.py", python_code)
-    return "success"
-
-def extract_code_block(text: str) -> str:
-    start = text.find("<code>")
-    end = text.find("</code>")
-
-    if start == -1 or end == -1:
-        raise ValueError("No <code> block found")
-
-    return text[start + 6 : end].strip()
-def write_python_file(path: str, code: str) -> None:
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(code)
+    try:
+        path = BASE_DIR / filepath
+        Path(path).write_text(python_code)
+        return "<SUCCESS>"
+    except Exception as e:
+        print(e)
+        return "<ERROR>"
