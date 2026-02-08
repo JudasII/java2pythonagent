@@ -43,6 +43,26 @@ This version establishes the baseline and removes unnecessary complexity early.
 
 ---
 
+### v0.5 — Contracts & Visibility
+
+Before introducing more structure, this stage focuses on making the system observable.
+
+While implementing the agent loop manually, it became clear that limited visibility into the model’s reasoning made it difficult to evaluate behavior properly.
+
+This version focuses on:
+
+- defining clearer input/output contracts
+
+- making model outputs more structured
+
+- improving logging and traceability
+
+- observing how the model approaches tasks internally
+
+The goal is not new capability, but deeper understanding.
+
+---
+
 ### v1 — The simplest possible agent
 Introduce a **very constrained agent**.
 
@@ -58,6 +78,26 @@ The goal is to observe how an agent behaves when:
 The focus is on understanding how an agent behaves when it has *just enough* autonomy.
 
 ---
+
+### v1.5 — Framework Integration
+
+Originally, the agent loop and tool interactions were implemented manually.
+
+While this was valuable for understanding how agents work internally, it added complexity that was not directly related to the translation problem itself.
+
+This version integrates smolagents fully and delegates:
+
+- model interaction
+
+- loop handling
+
+- prompt orchestration
+
+to the framework.
+
+The focus shifts from how agents run to what agents are responsible for.
+
+This simplifies the system and allows exploration to continue without being blocked by orchestration details.
 
 ### v2 — Controlled growth
 At this point, the agent is functional.
