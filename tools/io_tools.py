@@ -1,9 +1,4 @@
 from smolagents import tool
-
-from pathlib import Path
-
-import os
-
 from pathlib import Path
 import os
 
@@ -14,7 +9,7 @@ def listfiles(filepath:str) -> list:
     """
     lists files in a directory.
     Args:
-        filepath(str): Path to the directory to list files.:
+        filepath(str): Path to the directory to list files.
     """
     try:
         path = BASE_DIR / filepath
@@ -23,7 +18,7 @@ def listfiles(filepath:str) -> list:
         return x
     except Exception as e:
         print(e)
-        return "<ERROR>"
+        return "ERROR"
 
 
 @tool
@@ -40,7 +35,7 @@ def readfile(filepath:str) -> str:
         return Path(path).read_text()
     except Exception as e:
         print(e)
-        return "<ERROR>"
+        return "ERROR"
 
 @tool
 def writefile(filepath:str, python_code: str) -> str:
@@ -54,7 +49,7 @@ def writefile(filepath:str, python_code: str) -> str:
     try:
         path = BASE_DIR / filepath
         Path(path).write_text(python_code)
-        return "<SUCCESS>"
+        return "COMPLETED"
     except Exception as e:
         print(e)
-        return "<ERROR>"
+        return "ERROR"
